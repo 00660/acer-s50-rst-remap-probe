@@ -25,7 +25,7 @@ inline void advanceCompletion(uint16_t &head, bool &phase, uint16_t depth) {
     head = uint16_t((head + 1) % depth);
     if (!head) phase = !phase;
 }
-inline uint16_t load16(const uint8_t *p) { return uint16_t(p[0]) | uint16_t(p[1]) << 8; }
+inline uint16_t load16(const uint8_t *p) { return uint16_t(uint32_t(p[0]) | uint32_t(p[1]) << 8); }
 inline uint32_t load32(const uint8_t *p) { return uint32_t(load16(p)) | uint32_t(load16(p + 2)) << 16; }
 inline uint64_t load64(const uint8_t *p) { return uint64_t(load32(p)) | uint64_t(load32(p + 4)) << 32; }
 inline void set64(Command &cmd, unsigned index, uint64_t value) {

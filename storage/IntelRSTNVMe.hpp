@@ -61,7 +61,7 @@ public:
     IOReturn doSynchronize(UInt64 block, UInt64 nblks, IOStorageSynchronizeOptions options) override;
     IOReturn doEjectMedia() override { return kIOReturnUnsupported; }
     IOReturn doFormatMedia(UInt64) override { return kIOReturnUnsupported; }
-    UInt32 doGetFormatCapacities(UInt64 *, UInt32) override { return 0; }
+    UInt32 doGetFormatCapacities(UInt64 *, UInt32) const override { return 0; }
     char *getVendorString() override { return const_cast<char *>("SK hynix"); }
     char *getProductString() override { return model_; }
     char *getRevisionString() override { return revision_; }
