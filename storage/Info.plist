@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleExecutable</key><string>IntelRSTNVMe</string>
+    <key>CFBundleIdentifier</key><string>org.local.IntelRSTNVMe</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>IntelRSTNVMe</string>
+    <key>CFBundlePackageType</key><string>KEXT</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>0.1.0</string>
+    <key>OSBundleRequired</key><string>Root</string>
+    <key>OSBundleLibraries</key><dict>
+        <key>com.apple.iokit.IOPCIFamily</key><string>2.9</string>
+        <key>com.apple.iokit.IOStorageFamily</key><string>2.1</string>
+        <key>com.apple.kpi.iokit</key><string>19.0.0</string>
+        <key>com.apple.kpi.libkern</key><string>19.0.0</string>
+        <key>com.apple.kpi.mach</key><string>19.0.0</string>
+    </dict>
+    <key>IOKitPersonalities</key><dict>
+        <key>Acer RST NVMe block storage</key><dict>
+            <key>CFBundleIdentifier</key><string>org.local.IntelRSTNVMe</string>
+            <key>IOClass</key><string>IntelRSTNVMe</string>
+            <key>IOProviderClass</key><string>IOPCIDevice</string>
+            <key>IOPCIPrimaryMatch</key><string>0x282a8086</string>
+            <key>IOProbeScore</key><integer>100000</integer>
+            <key>RSTAllowWrites</key><true/>
+            <key>Physical Interconnect</key><string>PCI-Express</string>
+            <key>Physical Interconnect Location</key><string>Internal</string>
+            <key>device-type</key><string>Generic</string>
+            <key>IOUserClientClass</key><string>IOBlockStorageDeviceUserClient</string>
+            <key>Protocol Characteristics</key><dict>
+                <key>Physical Interconnect</key><string>PCI-Express</string>
+                <key>Physical Interconnect Location</key><string>Internal</string>
+            </dict>
+        </dict>
+    </dict>
+</dict></plist>

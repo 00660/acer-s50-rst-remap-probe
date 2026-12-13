@@ -1,0 +1,25 @@
+name: Build RST NVMe block storage
+on:
+  push:
+    paths:
+      - 'storage/**'
+      - 'scripts/build-storage.sh'
+      - 'tests/test_nvme_protocol.cpp'
+      - '.github/workflows/storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test protocol and compile block storage kext
+        run: bash scripts/build-storage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IntelRSTNVMe
+          path: dist-storage/
+          if-no-files-found: error
+          retention-days: 7
