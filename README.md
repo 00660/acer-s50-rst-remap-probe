@@ -21,6 +21,9 @@ Acidanthera MacKernelSDK revision and the macOS 14 deployment target.
 `bash scripts/build.sh` runs the actual C++ decoder with address/undefined-behavior
 sanitizers, Python source-level checks, compiles the kext and checks its Mach-O metadata.
 Simulation and compilation are not hardware validation.
+The runner's kextlibs cannot validate target-kernel dependencies when it has no
+loose system kext libraries. This limitation is recorded; real Sonoma injection
+and IORegistry attachment still require a test boot.
 
 ## EFI experiment
 

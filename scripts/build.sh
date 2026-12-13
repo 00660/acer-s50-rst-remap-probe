@@ -35,7 +35,14 @@ fi
 codesign --force --sign - "$BUNDLE"
 codesign --verify --strict "$BUNDLE"
 if [[ -x /usr/sbin/kextlibs ]]; then
-    /usr/sbin/kextlibs -undef-symbols "$BUNDLE" | tee build/kextlibs.txt
+    if /usr/sbin/kextlibs -undef-symbols "$BUNDLE" > build/kextlibs.txt 2>&1; then
+        echo 'kextlibs completed on the build host'
+    elif grep -q 'No libraries found' build/kextlibs.txt; then
+        echo 'kextlibs has no loose system libraries on this runner; target-kernel dependencies are NOT validated'
+    else
+        cat build/kextlibs.txt
+        exit 1
+    fi
 fi
 cp scripts/Collect-RST.command dist/
 cp build/register-tests.txt build/macho.txt build/undefined-symbols.txt dist/
@@ -44,7 +51,8 @@ import hashlib, json, pathlib, subprocess, sys
 root = pathlib.Path('dist')
 manifest = {'version': '0.1.0', 'sdk_revision': sys.argv[1],
             'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-            'hardware_validated': False, 'exposes_block_device': False, 'files': []}
+            'hardware_validated': False, 'target_kernel_dependencies_validated': False,
+            'exposes_block_device': False, 'files': []}
 for path in sorted(root.rglob('*')):
     if path.is_file() and path.name != 'build-manifest.json':
         data = path.read_bytes()
