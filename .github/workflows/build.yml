@@ -1,0 +1,20 @@
+name: Build read-only RST remap probe
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test x86_64 kext
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IntelRSTRemapProbe
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
